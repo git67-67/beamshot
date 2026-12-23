@@ -1,0 +1,58 @@
+name: Publish the web page
+
+# Every push to the main branch runs the quick tests, builds the page and puts it on GitHub Pages.
+# One-time setup: in the repository open Settings, then Pages, and under "Build and deployment" set Source to "GitHub Actions".
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Test and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Quick tests
+        run: npm run test:quick
+
+      - name: Build the page
+        run: npm run build
+
+      - name: Collect the site
+        run: |
+          mkdir _site
+          cp dist/BeamShot.html _site/index.html
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

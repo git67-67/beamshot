@@ -1,0 +1,13 @@
+# Built by `npm run build`, and rebuilt by GitHub Actions
+dist/
+_site/
+
+# Tools
+node_modules/
+npm-debug.log*
+test-output/
+
+# Editors and systems
+.DS_Store
+Thumbs.db
+*.swp

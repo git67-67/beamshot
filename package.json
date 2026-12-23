@@ -1,0 +1,21 @@
+{
+  "name": "beamshot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Spectral flashlight beam simulator: a real-time WebGL2 game view and a physically based spectral path tracer.",
+  "license": "AGPL-3.0-only",
+  "scripts": {
+    "build": "node build/build.js",
+    "test": "node tests/run_all.js",
+    "test:quick": "node tests/run_all.js --quick",
+    "test:browser": "node tests/browser/smoke.js",
+    "docs:api": "node tools/gen_api.js",
+    "docs:check": "node tests/test_docs.js && node tests/browser/doc_check.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "playwright": "^1.50.0"
+  }
+}

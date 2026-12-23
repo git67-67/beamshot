@@ -1,0 +1,33 @@
+name: Release
+
+# Push a tag that starts with v (for example v1.0.0) to make a release with the offline page attached as one file.
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build and attach the page
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - run: npm run test:quick
+
+      - run: npm run build
+
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp dist/BeamShot.html "BeamShot-${GITHUB_REF_NAME}.html"
+          gh release create "$GITHUB_REF_NAME" "BeamShot-${GITHUB_REF_NAME}.html" --title "BeamShot $GITHUB_REF_NAME" --generate-notes

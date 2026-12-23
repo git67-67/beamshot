@@ -1,0 +1,50 @@
+name: Tests
+
+# Runs on every push and pull request: all engine tests, and the built page opened in a real browser.
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  engine:
+    name: Engine tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - run: npm test
+
+  browser:
+    name: Page in a browser
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: Build the page
+        run: npm run build
+
+      - name: Open the page in Chromium
+        run: npm run test:browser
+
+      - name: Check that the manual names every control
+        run: npm run docs:check

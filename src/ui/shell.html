@@ -1,0 +1,41 @@
+<title>BeamShot</title>
+<meta name="claude:search" content="BeamShot is a flashlight simulator with a real-time 3D game view and a physically based spectral path tracer. Walk around night scenes, switch between six lights with the number keys, and read a lux meter with colour temperature, Duv and a polar beam graph while a live eye model shows glare and dark adaptation. Pick LEDs, reflectors and lenses from the flashlight-sim part library or edit them and their spectra, then trace a long-exposure beamshot. Also known as a flashlight beamshot generator or reflector optics simulator.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap">
+<style>
+{{CSS}}
+</style>
+<div id="app">
+  <header class="top">
+    <div class="brand"><h1>BeamShot</h1><span class="tag">spectral flashlight beam simulator</span></div>
+    <span class="spec-strip" aria-hidden="true"></span>
+    <nav id="tabs" role="tablist" aria-label="Sections"></nav>
+  </header>
+  <main id="panels"><p id="boot" class="muted" role="status">Loading the optics engine and the part library…</p></main>
+  <footer class="foot">
+    <span>Part library from <a href="https://github.com/ylinmtl/flashlight-sim" target="_blank" rel="noopener noreferrer">flashlight-sim</a> (GPL-3.0). Spectral data from <a href="https://github.com/git67-67/colorchecker" target="_blank" rel="noopener noreferrer">colorchecker</a> (AGPL-3.0).</span>
+    <a href="#about" id="credits-link">Credits and licences</a>
+    <a href="#" id="source-link" target="_blank" rel="noopener noreferrer" hidden>Source code</a>
+  </footer>
+</div>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<script id="bs-engine">
+{{ENGINE}}
+</script>
+<script id="bs-data">
+{{DATA}}
+</script>
+<script id="bs-worker">
+{{WORKER}}
+</script>
+<script id="bs-build">
+window.BS_BUILD = {{BUILD}};
+</script>
+<script type="text/html" id="bs-help">
+{{HELP}}
+</script>
+<script id="bs-ui">
+{{UI}}
+</script>
