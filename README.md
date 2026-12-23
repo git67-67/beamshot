@@ -1,5 +1,7 @@
 # BeamShot
 
+https://git67-67.github.io/beamshot/#play
+
 A flashlight beam simulator that runs in your browser. Walk around a night scene with a flashlight in your hand, switch between six lights to compare them, read a lux meter, and watch your own eyes adapt, or lose their night vision when too much light lands too close. When you want a picture you can trust, trace it photon by photon, one wavelength at a time.
 
 ![The Play tab: a forest path lit by a thrower, with the light meter and the eye panel](assets/play.jpg)
